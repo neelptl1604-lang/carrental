@@ -1,0 +1,264 @@
+.about-page {
+    --about-orange: #e85d2a;
+    --about-ink: #16212d;
+    --about-muted: #68737e;
+    color: var(--about-ink);
+    background: #fff
+}
+
+.about-hero {
+    padding: 75px max(6%, calc((100% - 1180px)/2)) 88px;
+    background: #17222e;
+    color: #fff
+}
+
+.about-kicker {
+    color: #f4a17f;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin: 0 0 15px
+}
+
+.about-hero h1 {
+    font-size: clamp(46px, 7vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -3px;
+    margin: 0
+}
+
+.about-hero h1 span {
+    color: #f4a17f
+}
+
+.about-hero>p:last-child {
+    color: #d5d8dc;
+    max-width: 460px;
+    line-height: 1.7;
+    margin: 19px 0 0;
+    font-size: 15px
+}
+
+.about-story {
+    width: min(1180px, 88%);
+    margin: 95px auto;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 65px;
+    align-items: center
+}
+
+.about-photo {
+    height: 425px;
+    overflow: hidden;
+    background: #e8ebed
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.about-story-copy h2,
+.about-values-heading h2 {
+    font-size: clamp(35px, 4vw, 49px);
+    letter-spacing: -1.8px;
+    line-height: 1.08;
+    margin: 0 0 22px
+}
+
+.about-story-copy h2 span,
+.about-values-heading h2 span {
+    color: var(--about-orange)
+}
+
+.about-story-copy>p:not(.about-kicker) {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--about-muted);
+    margin: 0 0 14px
+}
+
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 12px;
+    padding: 14px 19px;
+    background: var(--about-orange);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 3px;
+    transition: transform .2s, background .2s
+}
+
+.about-button:hover {
+    transform: translateY(-2px);
+    background: #c94d20
+}
+
+.about-button:focus-visible {
+    outline: 2px solid var(--about-ink);
+    outline-offset: 3px
+}
+
+.about-numbers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #f6f4f0;
+    padding: 36px max(6%, calc((100% - 1180px)/2));
+    gap: 10px
+}
+
+.about-numbers div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+    border-right: 1px solid #dfddd8
+}
+
+.about-numbers div:last-child {
+    border: 0
+}
+
+.about-numbers strong {
+    font-size: 27px;
+    color: var(--about-orange)
+}
+
+.about-numbers span {
+    font-size: 11px;
+    color: var(--about-muted)
+}
+
+.about-values {
+    width: min(1180px, 88%);
+    margin: 100px auto;
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 70px
+}
+
+.about-values-heading>p:last-child {
+    color: var(--about-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 350px;
+    margin-top: 18px
+}
+
+.about-values-list article {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 13px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e9e8e5
+}
+
+.about-values-list article:first-child {
+    padding-top: 0
+}
+
+.about-values-list article:last-child {
+    border: 0
+}
+
+.about-values-list article>span {
+    font-size: 10px;
+    color: var(--about-orange);
+    font-weight: 800;
+    padding-top: 3px
+}
+
+.about-values-list h3 {
+    margin: 0 0 7px;
+    font-size: 16px
+}
+
+.about-values-list p {
+    margin: 0;
+    color: var(--about-muted);
+    font-size: 12px;
+    line-height: 1.7
+}
+
+.about-cta {
+    padding: 48px max(6%, calc((100% - 1180px)/2));
+    background: #17222e;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px
+}
+
+.about-cta .about-kicker {
+    color: #f4a17f
+}
+
+.about-cta h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    letter-spacing: -1px;
+    margin: 0
+}
+
+@media(max-width:760px) {
+    .about-story {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin: 65px auto
+    }
+
+    .about-photo {
+        height: 320px
+    }
+
+    .about-values {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin: 70px auto
+    }
+
+    .about-hero {
+        padding-top: 60px;
+        padding-bottom: 70px
+    }
+}
+
+@media(max-width:520px) {
+    .about-hero h1 {
+        letter-spacing: -2px
+    }
+
+    .about-numbers {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding-top: 28px;
+        padding-bottom: 28px
+    }
+
+    .about-numbers div:nth-child(2) {
+        border: 0
+    }
+
+    .about-numbers strong {
+        font-size: 23px
+    }
+
+    .about-photo {
+        height: 250px
+    }
+
+    .about-cta {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 38px;
+        padding-bottom: 38px
+    }
+}
