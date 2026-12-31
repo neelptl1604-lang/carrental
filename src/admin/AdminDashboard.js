@@ -31,17 +31,56 @@ function AdminDashboard() {
   const [showAll, setShowAll] = useState(false);
   const [sellCarSent, setSellCarSent] = useState(false);
   const [settingsSaved, setSettingsSaved] = useState(false);
-  const monthDate = new Date(new Date().getFullYear(), new Date().getMonth() + monthOffset, 1);
-  const monthName = monthDate.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+  const monthDate = useMemo(() => {
+    const today = new Date();
+
+    return new Date(
+      today.getFullYear(),
+      today.getMonth() + monthOffset,
+      1
+    );
+  }, [monthOffset]);
+
+  const monthName = monthDate.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+  });
+
   const calendarDays = useMemo(() => {
-    const first = new Date(monthDate.getFullYear(), monthDate.getMonth(), 1).getDay();
-    const count = new Date(monthDate.getFullYear(), monthDate.getMonth() + 1, 0).getDate();
-    const prevCount = new Date(monthDate.getFullYear(), monthDate.getMonth(), 0).getDate();
+    const year = monthDate.getFullYear();
+    const month = monthDate.getMonth();
+
+    const first = new Date(year, month, 1).getDay();
+
+    const count = new Date(year, month + 1, 0).getDate();
+
+    const prevCount = new Date(year, month, 0).getDate();
+
     return Array.from({ length: 42 }, (_, index) => {
       const day = index - first + 1;
-      return day < 1 ? { day: prevCount + day, outside: true } : day > count ? { day: day - count, outside: true } : { day, outside: false };
+
+      if (day < 1) {
+        return {
+          day: prevCount + day,
+          outside: true,
+        };
+      }
+
+      if (day > count) {
+        return {
+          day: day - count,
+          outside: true,
+        };
+      }
+
+      return {
+        day,
+        outside: false,
+      };
     });
-  }, [monthOffset]);
+  }, [monthDate]);
+
   const bookingAmount = (booking) => {
     const listedCar = cars.find((car) => car.name === booking.car);
     return Number(booking.total || booking.amount || booking.price || (listedCar ? listedCar.dailyRate * Number(booking.rentalDays || 1) : 0));
