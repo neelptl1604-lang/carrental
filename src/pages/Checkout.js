@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { addBooking } from "../admin/adminStore";
+import { addBooking, updateBookingPayment } from "../admin/adminStore";
 import { clearCart, getCart, subscribeToCart } from "../cartStore";
 import { cars } from "./Ourcar";
 import "./checkout.css";
@@ -15,8 +15,12 @@ function Checkout() {
   const [items, setItems] = useState(getCart);
   const [bookedCars, setBookedCars] = useState([]);
   const [bookedDays, setBookedDays] = useState(0);
+  const [bookedTotal, setBookedTotal] = useState(0);
+  const [activeBookingIds, setActiveBookingIds] = useState([]);
   const [complete, setComplete] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", pickup: "", returnDate: "", location: "", paymentMethod: "Pay at pickup" });
+  const [paymentStep, setPaymentStep] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState("Pay at pickup");
+  const [form, setForm] = useState({ name: "", email: "", phone: "", pickup: "", returnDate: "", location: "" });
   const today = new Date().toISOString().slice(0, 10);
   const selectedCars = items.map((item) => cars.find((car) => car.name === item.name) || item);
   const rentalDays = form.pickup && form.returnDate
@@ -31,15 +35,28 @@ function Checkout() {
   const completeCheckout = (event) => {
     event.preventDefault();
     if (!items.length || !rentalDays) return;
-    items.forEach((item) => addBooking({
+    const newBookings = items.map((item) => addBooking({
       ...form,
       car: item.name,
       rentalDays,
       status: "Confirmed",
+      total: Number((cars.find((car) => car.name === item.name) || item).dailyRate || 0) * rentalDays,
+      paymentStatus: "Pending",
     }));
     setBookedCars(items.map((item) => item.name));
     setBookedDays(rentalDays);
+    setBookedTotal(estimate);
+    setActiveBookingIds(newBookings.map((booking) => booking.id));
     clearCart();
+    setPaymentStep(true);
+  };
+
+  const completePayment = () => {
+    const paymentStatus = paymentMethod === "Pay at pickup" ? "Due at pickup" : "Paid (demo)";
+    activeBookingIds.forEach((id) => updateBookingPayment(id, {
+      paymentMethod,
+      paymentStatus,
+    }));
     setComplete(true);
   };
 
@@ -50,9 +67,29 @@ function Checkout() {
           <span className="checkout-success-mark" aria-hidden="true">✓</span>
           <p className="checkout-kicker">DRIVEEASY BOOKING</p>
           <h1>Bookings confirmed.</h1>
-          <p>{bookedCars.length} {bookedCars.length === 1 ? "car is" : "cars are"} now booked for {bookedDays} {bookedDays === 1 ? "day" : "days"}. Bookings are saved in this browser and available in the Admin dashboard.</p>
+          <p>{bookedCars.length} {bookedCars.length === 1 ? "car is" : "cars are"} now booked for {bookedDays} {bookedDays === 1 ? "day" : "days"}. Total: ₹{bookedTotal.toLocaleString("en-IN")}. Payment: {paymentMethod === "Pay at pickup" ? "Due at pickup" : "Paid (demo)"}.</p>
           <div className="checkout-success-cars">{bookedCars.map((name) => <span key={name}>{name}</span>)}</div>
           <Link to="/our-cars">Browse more cars</Link>
+        </section>
+      </main>
+    );
+  }
+
+  if (paymentStep) {
+    return (
+      <main className="checkout-page">
+        <section className="checkout-heading">
+          <p className="checkout-kicker">BOOKING CONFIRMED</p>
+          <h1>Complete your <span>payment.</span></h1>
+          <p>Your bookings are saved. Choose how you’d like to pay.</p>
+        </section>
+        <section className="checkout-payment-step">
+          <div className="checkout-payment-total"><span>{bookedCars.length} {bookedCars.length === 1 ? "car" : "cars"} · {bookedDays} {bookedDays === 1 ? "day" : "days"}</span><strong>₹{bookedTotal.toLocaleString("en-IN")}</strong></div>
+          <div className="checkout-payment-options" aria-label="Payment options">
+            {paymentOptions.map((option) => <label className={paymentMethod === option.value ? "selected" : ""} key={option.value}><input type="radio" name="paymentMethod" value={option.value} checked={paymentMethod === option.value} onChange={(event) => setPaymentMethod(event.target.value)} /><span className="checkout-payment-mark">{option.mark}</span><span><strong>{option.value}</strong><small>{option.note}</small></span></label>)}
+          </div>
+          <button className="checkout-submit" type="button" onClick={completePayment}>{paymentMethod === "Pay at pickup" ? "Confirm — pay at pickup" : `Pay ₹${bookedTotal.toLocaleString("en-IN")} (demo)`} <span aria-hidden="true">→</span></button>
+          <p className="checkout-demo-note">Online payment is simulated for this demo; no money is collected.</p>
         </section>
       </main>
     );
@@ -63,7 +100,7 @@ function Checkout() {
       <section className="checkout-heading">
         <p className="checkout-kicker">DRIVEEASY CHECKOUT</p>
         <h1>Complete your <span>booking.</span></h1>
-        <p>Enter your trip details and choose how you’d like to pay.</p>
+        <p>Enter your trip details. Choose payment after your booking is saved.</p>
       </section>
       {items.length === 0 ? (
         <section className="checkout-empty"><h2>Your cart is empty</h2><p>Add a car to continue to checkout.</p><Link to="/our-cars">Explore cars</Link></section>
@@ -82,12 +119,8 @@ function Checkout() {
               <label>Return date<input type="date" name="returnDate" min={form.pickup || today} value={form.returnDate} onChange={update} required /></label>
               <label className="checkout-location">Pickup location<input name="location" value={form.location} onChange={update} placeholder="City or pickup address" required /></label>
             </div>
-            <div className="checkout-section-heading"><span>03</span><div><h2>Payment method</h2><p>Choose a payment option for these bookings.</p></div></div>
-            <div className="checkout-payment-options">
-              {paymentOptions.map((option) => <label className={form.paymentMethod === option.value ? "selected" : ""} key={option.value}><input type="radio" name="paymentMethod" value={option.value} checked={form.paymentMethod === option.value} onChange={update} /><span className="checkout-payment-mark">{option.mark}</span><span><strong>{option.value}</strong><small>{option.note}</small></span></label>)}
-            </div>
             <button className="checkout-submit" type="submit">Confirm all bookings <span aria-hidden="true">→</span></button>
-            <p className="checkout-demo-note">Online payment methods are frontend demos; no money is charged.</p>
+            <p className="checkout-demo-note">Your bookings will be saved first; payment options appear next.</p>
           </form>
           <aside className="checkout-summary">
             <p className="checkout-kicker">YOUR CART</p>

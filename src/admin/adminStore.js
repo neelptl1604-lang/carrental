@@ -41,6 +41,11 @@ export function updateBookingStatus(id, status) {
   return getBookings();
 }
 
+export function updateBookingPayment(id, payment) {
+  saveBookings(readBookings().map((booking) => booking.id === id ? { ...booking, ...payment } : booking));
+  return getBookings();
+}
+
 export function deleteBooking(id) {
   saveBookings(readBookings().filter((booking) => booking.id !== id));
   return getBookings();

@@ -238,6 +238,11 @@
 
 .booking-payment-options { display: grid; gap: 10px; padding: 15px; border: 1px solid #eceae6; background: #fbfaf8; }
 .booking-payment-options h3 { margin: 0 0 2px; color: var(--ink); font-size: 14px; }
+.booking-payment-step { display: grid; gap: 16px; }
+.booking-payment-summary { display: grid; gap: 7px; padding: 15px; background: #f8f6f2; border-left: 3px solid var(--orange); }
+.booking-payment-summary span { color: var(--muted); font-size: 11px; }
+.booking-payment-summary strong { font-size: 13px; }
+.booking-payment-summary b { font-size: 18px; }
 .booking-payment-options label { display: flex; flex-direction: row; align-items: center; gap: 10px; padding: 12px; border: 1px solid #dedfdf; background: #fff; cursor: pointer; }
 .booking-payment-options label.selected { border-color: var(--orange); background: #fff7f3; }
 .booking-payment-options input { width: auto; margin: 2px 0 0; accent-color: var(--orange); }

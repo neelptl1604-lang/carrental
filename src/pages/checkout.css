@@ -44,6 +44,35 @@
     align-items: start;
 }
 
+.checkout-payment-step {
+    box-sizing: border-box;
+    display: grid;
+    gap: 16px;
+    width: min(520px, 92%);
+    margin: 28px auto 0;
+    padding: 25px;
+    border: 1px solid #f0e5df;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 25px #43200d08;
+}
+
+.checkout-payment-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #fff8f4;
+    color: #657386;
+    font-size: 12px;
+}
+
+.checkout-payment-total strong {
+    color: #111827;
+    font-size: 18px;
+}
+
 .checkout-form,
 .checkout-summary,
 .checkout-empty,

@@ -1,4 +1,4 @@
-import { addBooking, deleteBooking, getBookings, updateBookingStatus } from "./adminStore";
+import { addBooking, deleteBooking, getBookings, updateBookingPayment, updateBookingStatus } from "./adminStore";
 
 beforeEach(() => {
   localStorage.clear();
@@ -12,6 +12,9 @@ test("bookings and their updates persist in local storage", () => {
 
   updateBookingStatus(booking.id, "Completed");
   expect(getBookings()[0].status).toBe("Completed");
+
+  updateBookingPayment(booking.id, { paymentMethod: "UPI", paymentStatus: "Paid (demo)" });
+  expect(getBookings()[0]).toMatchObject({ paymentMethod: "UPI", paymentStatus: "Paid (demo)" });
 
   deleteBooking(booking.id);
   expect(getBookings()).toEqual([]);
