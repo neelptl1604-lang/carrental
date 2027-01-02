@@ -39,6 +39,7 @@ function Header() {
           ) : (
             <Link to="/login" className="login-btn">Login / Sign up</Link>
           )}
+          <Link to="/admin-login" className="header-admin-login">Admin login</Link>
           <Link to="/wishlist" className="header-heart" aria-label={`Wishlist, ${wishlistCount} saved cars`}><span aria-hidden="true">♥</span><b>{wishlistCount}</b></Link>
           <Link to="/cart" className="header-cart" aria-label={`Cart, ${cartCount} cars`}><span aria-hidden="true">▣</span><b>{cartCount}</b></Link>
         </div>

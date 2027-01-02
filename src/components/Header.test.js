@@ -21,10 +21,12 @@ test("shows the client name after login and restores login link after logout", (
   render(<Header />);
 
   expect(screen.getByRole("link", { name: "Login / Sign up" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Admin login" })).toHaveAttribute("href", "/admin-login");
 
   act(() => signInAccount("sam@example.com", "password"));
   expect(screen.getByText("Hi, sam")).toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Login / Sign up" })).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Admin login" })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: "Logout" }));
   expect(screen.getByRole("link", { name: "Login / Sign up" })).toBeInTheDocument();
