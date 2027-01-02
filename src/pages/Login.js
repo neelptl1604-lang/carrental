@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { signInAccount } from "../accountStore";
 import "./login.css";
 
 function Login() {
@@ -13,6 +14,7 @@ function Login() {
 
   const clientLogin = (event) => {
     event.preventDefault();
+    signInAccount(email, password);
     navigate("/our-cars");
   };
 
